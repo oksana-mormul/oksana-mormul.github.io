@@ -84,8 +84,6 @@
     resetClosing(dialog);
     state.backdropDown = false;
     dialog.querySelectorAll('.practice-dialog-content').forEach(function (content) { content.scrollTop = 0; });
-    var status = dialog.querySelector('.max-copy-status');
-    if (status) status.textContent = '';
     try {
       dialog.showModal();
     } catch (error) {
@@ -191,28 +189,6 @@
     return openDialog(dialog, link);
   }
 
-  async function copyNumber(button) {
-    var dialog = button.closest('dialog');
-    var status = dialog ? dialog.querySelector('.max-copy-status') : null;
-    var input = dialog ? dialog.querySelector('.max-phone') : null;
-    var copied = false;
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(button.dataset.copyNumber);
-        copied = true;
-      } else if (input) {
-        input.focus();
-        input.select();
-        copied = document.execCommand('copy');
-      }
-    } catch (error) { /* Можно выделить номер вручную, если доступ к буферу закрыт. */ }
-    if (!copied && input) {
-      input.focus();
-      input.select();
-    }
-    if (status) status.textContent = copied ? 'Номер скопирован' : 'Номер выделен. Скопируйте его вручную.';
-  }
-
   document.addEventListener('click', function (event) {
     if (!(event.target instanceof Element)) return;
     var closeButton = event.target.closest('[data-close-dialog]');
@@ -221,14 +197,6 @@
       closeDialog(closeButton.closest('dialog'));
       return;
     }
-    var copyButton = event.target.closest('[data-copy-number]');
-    if (copyButton) {
-      event.preventDefault();
-      copyNumber(copyButton);
-      return;
-    }
-    var number = event.target.closest('.max-phone');
-    if (number && typeof number.select === 'function') number.select();
     if (!plainClick(event)) return;
     var opener = event.target.closest('[data-open-dialog], [data-open-image], [data-open-video]');
     if (!opener) return;
