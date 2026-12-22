@@ -1315,13 +1315,13 @@ html.smooth-scroll-ready { scroll-behavior: auto; }
    15. Статичная сетка видео и отзывов
    ========================================================================== */
 
-/* Two video previews above four original message previews. */
+/* One video preview above four original message previews. */
 .reviews { position: relative; isolation: isolate; overflow: hidden; padding: clamp(28px, 2.8cqw, 48px) 7.5% clamp(28px, 2.8cqw, 48px); }
 .reviews-heading { position: relative; z-index: 1; text-align: center; margin-bottom: 22px; }
 .reviews-heading h2 { font-size: clamp(36px, 4.25cqw, 68px); font-weight: 450; line-height: 1; text-transform: none; }
 .reviews-heading p { margin-top: 10px; font-size: clamp(14px, 1.45cqw, 21px); color: #e7edf5; }
 .reviews-heading .ornament { width: min(45cqw, 560px); height: 20px; margin: 14px auto 0; }
-.review-videos { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-bottom: 20px; }
+.review-videos { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); width: min(100%, 600px); margin: 0 auto 20px; }
 .review-video-card { position: relative; display: block; min-width: 0; aspect-ratio: 2.18; overflow: hidden; isolation: isolate; border: 1px solid #e8c986; border-radius: 22px; background: #102539; cursor: pointer; transition: border-color 700ms var(--motion-ease), box-shadow 700ms var(--motion-ease); }
 .review-video-background { position: absolute; z-index: -1; inset: -10%; width: 120%; height: 120%; max-width: none; object-fit: cover; filter: blur(18px) brightness(.53); opacity: .8; }
 .review-video-cover { width: 62%; height: 100%; margin: auto; object-fit: cover; object-position: center 25%; }
@@ -1345,7 +1345,7 @@ html.smooth-scroll-ready { scroll-behavior: auto; }
   .reviews-heading h2 { font-size: clamp(32px, 7cqw, 46px); }
   .reviews-heading p { max-width: 25rem; margin: 12px auto 0; font-size: .9rem; line-height: 1.5; }
   .reviews-heading .ornament { width: 70cqw; margin-top: 12px; }
-  .review-videos { gap: 12px; margin-bottom: 16px; }
+  .review-videos { width: min(100%, 280px); margin-bottom: 16px; }
   .review-video-card { aspect-ratio: .86; border-radius: 15px; }
   .review-video-cover { width: 100%; }
   .review-video-duration { right: 8px; bottom: 8px; font-size: 10px; }
