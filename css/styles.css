@@ -21,6 +21,7 @@
   color: #faf9fa;
   color-scheme: dark;
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   -webkit-text-size-adjust: 100%;
@@ -1322,21 +1323,23 @@ html.smooth-scroll-ready { scroll-behavior: auto; }
 .reviews-heading p { margin-top: 10px; font-size: clamp(14px, 1.45cqw, 21px); color: #e7edf5; }
 .reviews-heading .ornament { width: min(45cqw, 560px); height: 20px; margin: 14px auto 0; }
 .review-videos { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); width: min(100%, 600px); margin: 0 auto 20px; }
-.review-video-card { position: relative; display: block; min-width: 0; aspect-ratio: 2.18; overflow: hidden; isolation: isolate; border: 1px solid #e8c986; border-radius: 22px; background: #102539; cursor: pointer; transition: border-color 700ms var(--motion-ease), box-shadow 700ms var(--motion-ease); }
+.review-video-card { position: relative; display: block; min-width: 0; aspect-ratio: 2.18; overflow: hidden; isolation: isolate; border: 1px solid #e8c986; border-radius: 22px; background: #102539; cursor: pointer; box-shadow: 0 6px 24px #020b161f; transition: border-color 250ms ease, box-shadow 300ms ease; }
 .review-video-background { position: absolute; z-index: -1; inset: -10%; width: 120%; height: 120%; max-width: none; object-fit: cover; filter: blur(18px) brightness(.53); opacity: .8; }
 .review-video-cover { width: 62%; height: 100%; margin: auto; object-fit: cover; object-position: center 25%; }
-.review-video-2 .review-video-cover { object-position: center 65%; }
-.review-video-play { position: absolute; display: grid; place-items: center; inset: 50% auto auto 50%; translate: -50% -50%; width: clamp(44px, 4.7cqw, 64px); height: clamp(44px, 4.7cqw, 64px); border: 1px solid #ffe4a0; border-radius: 50%; color: #ffe2a1; background: #0c192ba8; backdrop-filter: blur(5px); box-shadow: 0 0 22px #efc36938; transition: scale 700ms var(--motion-ease), background 700ms var(--motion-ease); }
+.review-video-play { position: absolute; display: grid; place-items: center; inset: 50% auto auto 50%; translate: -50% -50%; width: clamp(44px, 4.7cqw, 64px); height: clamp(44px, 4.7cqw, 64px); border: 1px solid #ffe4a0; border-radius: 50%; color: #ffe2a1; background: #0c192bc9; backdrop-filter: blur(5px); box-shadow: 0 0 22px #efc36938; transition: background-color 250ms ease, color 250ms ease, box-shadow 300ms ease; }
 .review-video-play svg { width: 40%; height: 40%; margin-left: 4px; }
 .review-video-duration { position: absolute; right: 12px; bottom: 12px; padding: 5px 8px; border-radius: 8px; background: #061423c7; color: #fff4e0; font-size: 11px; line-height: 1; font-variant-numeric: tabular-nums; }
+.review-video-card:focus-visible { border-color: #ffe5b0; box-shadow: 0 6px 24px #020b164d, 0 0 24px #f4c7782e; }
+.review-video-card:focus-visible .review-video-play { background-color: #f3d9ac; color: #102539; box-shadow: 0 0 0 7px #f3d9ac1c, 0 6px 24px #020b1666; }
 .reviews-gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.4cqw, 22px); }
 .review-screenshot { position: relative; display: block; width: 100%; min-width: 0; aspect-ratio: 1.38; overflow: hidden; border: 1px solid #e8c986ae; border-radius: 18px; background: #84bbe4; text-align: left; cursor: zoom-in; transition: border-color 700ms var(--motion-ease), box-shadow 700ms var(--motion-ease); }
 .review-screenshot > img { width: 100%; height: auto; min-height: 100%; object-fit: cover; object-position: center top; transition: transform 900ms var(--motion-ease); }
 .review-screenshot-open { position: absolute; inset: auto 0 0; display: flex; align-items: center; justify-content: center; gap: 7px; padding: 20px 8px 10px; background: linear-gradient(transparent, #06182bea); color: #fff0d4; opacity: 0; font-size: 11px; transition: opacity 600ms var(--motion-ease); }
 .review-screenshot-open svg { width: 16px; height: 16px; }
 @media (hover: hover) and (pointer: fine) {
-  .review-video-card:hover, .review-screenshot:hover { border-color: #ffe5b0; box-shadow: 0 0 20px #f4c77824; }
-  .review-video-card:hover .review-video-play { scale: 1.08; background: #142a40c9; }
+  .review-video-card:hover { border-color: #ffe5b0; box-shadow: 0 6px 24px #020b164d, 0 0 24px #f4c7782e; }
+  .review-video-card:hover .review-video-play { background-color: #f3d9ac; color: #102539; box-shadow: 0 0 0 7px #f3d9ac1c, 0 6px 24px #020b1666; }
+  .review-screenshot:hover { border-color: #ffe5b0; box-shadow: 0 0 20px #f4c77824; }
   .review-screenshot:hover .review-screenshot-open { opacity: 1; }
   .review-screenshot:hover > img { transform: scale(1.025); }
 }
